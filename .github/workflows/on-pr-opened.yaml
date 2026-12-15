@@ -22,6 +22,9 @@ jobs:
   build:
     name: Build & Push
     if: "! github.event.pull_request.head.repo.fork"
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,6 +43,9 @@ jobs:
     environment:
       name: pr
       url: https://${{ env.ACRONYM }}-dev-pr-${{ github.event.number }}.apps.silver.devops.gov.bc.ca
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     needs: build
     timeout-minutes: 12 # increase for crunchyDB ?

@@ -23,6 +23,10 @@ jobs:
     environment:
       name: pr
       url: https://${{ env.ACRONYM }}-dev-pr-${{ github.event.number }}.apps.silver.devops.gov.bc.ca
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

@@ -8,6 +8,10 @@ on:
 jobs:
   test-app:
     name: Unit Tests
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
     runs-on: ubuntu-latest
     defaults:
       run:
